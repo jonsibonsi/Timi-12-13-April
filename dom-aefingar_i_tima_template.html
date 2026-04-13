@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="is">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Æfingar - Byrjendur</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      section {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+      }
+      button {
+        margin-top: 10px;
+      }
+      ul {
+        list-style-type: disc;
+        margin-left: 20px;
+      }
+      input {
+        padding: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>DOM Æfingar – Byrjendur</h1>
+
+    <section id="ex1">
+      <h2>Æfing 1 – Finna element</h2>
+      <h3 id="title">Velkomin!</h3>
+      <p class="intro">Þetta er texti.</p>
+      <button id="ex2-run">Breyta texta</button>
+
+      <script>
+        //    Setja kóða hér
+        document.getElementById("ex2-run").addEventListener("click", () => {
+          const title = document.getElementById("title");
+          const intro = document.querySelector(".intro");
+
+          if (title && intro) {
+            title.textContent = "290490234732";
+            intro.textContent = "092839575345";
+          }
+        });
+      </script>
+    </section>
+
+    <section id="ex2">
+      <h2>Æfing 2 – Breyta DOM</h2>
+      <ul id="list">
+        <li>Eitt</li>
+        <li>Tveir</li>
+      </ul>
+      <button id="prepend">Bæta fremst</button>
+      <button id="append">Bæta aftast</button>
+      <button id="reverse">Snúa við</button>
+      <script>
+        //    Setja kóða hér
+        const list = document.getElementById("list");
+        let counter = 3;
+
+        document.getElementById("prepend").addEventListener("click", () => {
+          const li = document.createElement("li");
+          li.textContent = `Númer ${counter++}`;
+
+          list.prepend(li);
+        });
+
+        document.getElementById("append").addEventListener("click", () => {
+          const li = document.createElement("li");
+          li.textContent = `Númer ${counter++}`;
+
+          list.append(li);
+        });
+
+        document.getElementById("reverse").addEventListener("click", () => {
+          const items = Array.from(list.children);
+          items.reverse().forEach((item) => list.appendChild(item));
+        });
+      </script>
+    </section>
+
+    <section id="ex3">
+      <h2>Æfing 3 – DOM Events</h2>
+      <button id="clickBtn" onclick="updateStatus(event)">Smelltu á mig</button>
+      <p id="status"></p>
+      <script>
+        //    Setja kóða hér
+        function updateStatus(event) {
+          const status = document.getElementById("status");
+          status.textContent = "Dontpushme!";
+          status.style.color = "red";
+        }
+      </script>
+    </section>
+
+    <section id="ex4">
+      <h2>Æfing 4 – Litaskiptari</h2>
+      <button id="color">Breyta lit</button>
+      <script>
+        //    Setja kóða hér
+        document.getElementById("color").addEventListener("click", () => {
+          const r = Math.floor(Math.random() * 256);
+
+          document.body.style.backgroundColor = `rgb(${r},)`;
+        });
+      </script>
+    </section>
+
+    <section id="ex5">
+      <h2>Æfing 5 – To-Do listi</h2>
+      <input id="task" placeholder="Nýtt verkefni" />
+      <button id="addTask">Bæta við</button>
+      <ul id="todo"></ul>
+      <script>
+        //    Setja kóða hér
+        document.getElementById("addTask").addEventListener("click", () => {
+          const taskInput = document.getElementById("task");
+          const taskText = taskInput.value.trim();
+
+          if (taskText) {
+            const li = document.createElement("li");
+            li.textContent = taskText;
+            document.getElementById("todo").appendChild(li);
+            taskInput.value = "";
+
+            document
+              .getElementById("todo")
+              .addEventListener("keydown", (event) => {
+                if (event.key === "Enter" && event.target.tagName === "LI") {
+                  event.target.remove();
+                }
+              });
+          }
+        });
+      </script>
+    </section>
+
+    <section id="ex6">
+      <h2>Æfing 6 – Teljari (+/−/reset)</h2>
+      <p>Gildi: <span id="ex6-val">0</span></p>
+      <button id="ex6-dec" onclick="decreaseCounter(-1)">−</button>
+      <button id="ex6-inc" onclick="increaseCounter(1)">+</button>
+      <button id="ex6-reset" onclick="resetCounter()">Endurstilla</button>
+      <script>
+        //    Setja kóða hér
+        let count = 0;
+        const countElement = document.getElementById("ex6-val");
+
+        function updateCounter() {
+          countElement.textContent = count;
+        }
+
+        function decreaseCounter(value) {
+          count += value;
+          updateCounter();
+        }
+
+        function increaseCounter(value) {
+          count += value;
+          updateCounter();
+        }
+
+        function resetCounter() {
+          count = 0;
+          updateCounter();
+        }
+      </script>
+    </section>
+
+    <section id="ex7">
+      <h2>Æfing 7 – Leita í lista</h2>
+      <input id="ex7-search" placeholder="Leita..." onchange="search()" />
+      <ul id="ex7-list">
+        <li>Anna</li>
+        <li>Birna</li>
+        <li>Jón</li>
+        <li>Kári</li>
+        <li>Sara</li>
+      </ul>
+      <script>
+        //    Setja kóða hér
+        function search() {
+          const query = document
+            .getElementById("ex7-search")
+            .value.toLowerCase();
+          const items = document.querySelectorAll("#ex7-list li");
+
+          items.forEach((item) => {
+            if (item.textContent.toLowerCase().includes(query)) {
+              item.style.display = "";
+            } else {
+              item.style.display = "none";
+            }
+          });
+        }
+      </script>
+    </section>
+
+    <section id="ex8">
+      <h2>Æfing 8 – Þemuskiptir (ljóst/dökkt)</h2>
+      <button id="ex8-theme" onclick="toggleTheme()">Skipta um þema</button>
+      <script>
+        //    Setja kóða hér
+        let isDarkTheme = false;
+        function toggleTheme() {
+          isDarkTheme = !isDarkTheme;
+          document.body.style.backgroundColor = isDarkTheme ? "#333" : "#fff";
+          document.body.style.color = isDarkTheme ? "#fff" : "#000";
+        }
+      </script>
+    </section>
+  </body>
+</html>
